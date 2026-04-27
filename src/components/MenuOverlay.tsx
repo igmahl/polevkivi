@@ -13,7 +13,9 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
 
   const allLinks = [
@@ -23,8 +25,10 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-40 transition-all duration-400 ${
-        isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+      className={`fixed inset-0 z-40 transition-all duration-500 ${
+        isOpen
+          ? "opacity-100 visible"
+          : "opacity-0 invisible pointer-events-none"
       }`}
     >
       <div className="absolute inset-0 bg-heading/95 backdrop-blur-xl" />
@@ -33,7 +37,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
         <button
           onClick={onClose}
           aria-label="Sulge menüü"
-          className="p-2 -mr-2 rounded-lg text-white/70 hover:text-white transition-colors"
+          className="p-2 -mr-2 rounded-lg text-white/70 hover:text-white hover:rotate-90 transition-all duration-300"
         >
           <X size={22} strokeWidth={1.8} />
         </button>
@@ -48,12 +52,14 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                 key={link.path}
                 to={link.path}
                 onClick={onClose}
-                className={`block px-6 py-3 rounded-xl text-center font-display text-2xl md:text-3xl transition-all duration-200 ${
+                className={`${
+                  isOpen ? "menu-link-in" : ""
+                } block px-6 py-3 rounded-xl text-center font-display text-2xl md:text-3xl transition-all duration-300 hover:scale-105 ${
                   isActive
                     ? "text-amber-accent"
                     : "text-white/60 hover:text-white hover:bg-white/5"
                 }`}
-                style={{ animationDelay: `${i * 50}ms` }}
+                style={{ animationDelay: `${100 + i * 60}ms` }}
               >
                 {link.title}
               </Link>

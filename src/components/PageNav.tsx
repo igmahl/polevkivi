@@ -17,10 +17,13 @@ export default function PageNav({ currentPath }: PageNavProps) {
       {prev ? (
         <Link
           to={prev.path}
-          className="group flex items-center gap-4 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300"
+          className="lift group flex items-center gap-4 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5"
         >
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface group-hover:bg-amber-light transition-colors">
-            <ArrowLeft size={18} className="text-muted group-hover:text-amber-accent transition-colors" />
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface group-hover:bg-amber-light transition-colors duration-300">
+            <ArrowLeft
+              size={18}
+              className="text-muted group-hover:text-amber-accent transition-all duration-300 group-hover:-translate-x-0.5"
+            />
           </div>
           <div>
             <span className="text-xs text-muted block">Eelmine</span>
@@ -36,7 +39,7 @@ export default function PageNav({ currentPath }: PageNavProps) {
       {next ? (
         <Link
           to={next.path}
-          className="group flex items-center justify-end gap-4 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300 text-right"
+          className="lift group flex items-center justify-end gap-4 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 text-right"
         >
           <div>
             <span className="text-xs text-muted block">Järgmine</span>
@@ -44,8 +47,11 @@ export default function PageNav({ currentPath }: PageNavProps) {
               {next.title}
             </span>
           </div>
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface group-hover:bg-amber-light transition-colors">
-            <ArrowRight size={18} className="text-muted group-hover:text-amber-accent transition-colors" />
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface group-hover:bg-amber-light transition-colors duration-300">
+            <ArrowRight
+              size={18}
+              className="arrow-nudge text-muted group-hover:text-amber-accent transition-colors"
+            />
           </div>
         </Link>
       ) : (

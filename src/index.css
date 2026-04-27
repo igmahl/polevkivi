@@ -13,6 +13,8 @@
   --color-surface: #f8f7f5;
   --color-surface-hover: #f0efec;
   --color-border: #e8e6e1;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Smooth scroll */
@@ -20,11 +22,16 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Page transition */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero entry animation */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -33,17 +40,123 @@ html {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.5s ease-out both;
+  animation: fadeInUp 0.7s var(--ease-out-expo) both;
 }
 
 .animate-delay-100 { animation-delay: 0.1s; }
 .animate-delay-200 { animation-delay: 0.2s; }
-.animate-delay-300 { animation-delay: 0.3s; }
-.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-300 { animation-delay: 0.35s; }
+.animate-delay-400 { animation-delay: 0.5s; }
+
+/* Scroll-triggered reveals */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.reveal-up { transform: translateY(28px); }
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-scale { transform: scale(0.96); }
+.reveal-fade { transform: none; }
+
+.reveal.is-visible {
+  animation: revealIn 0.85s var(--ease-out-expo) forwards;
+}
+
+@keyframes revealIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Card lift on hover */
+.lift {
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease,
+    background-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+}
+
+/* Icon micro-interactions */
+.icon-pop {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.group:hover .icon-pop {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Arrow nudge */
+.arrow-nudge {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.group:hover .arrow-nudge {
+  transform: translateX(3px);
+}
+
+/* Soft float for ambient elements */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-6px) translateX(2px); }
+}
+.float-soft {
+  animation: floatSoft 6s ease-in-out infinite;
+}
+
+/* Underline accent that draws in */
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.draw-line {
+  display: inline-block;
+  position: relative;
+}
+.draw-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-amber-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: drawLine 0.9s var(--ease-out-expo) 0.6s forwards;
+}
+
+/* Menu overlay link entry */
+@keyframes menuLinkIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.menu-link-in {
+  animation: menuLinkIn 0.55s var(--ease-out-expo) both;
+}
+
+/* Hero section subtle gradient drift */
+@keyframes gradientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+  50% { transform: translate3d(20px, -10px, 0); opacity: 0.8; }
+}
+.gradient-drift {
+  animation: gradientDrift 14s ease-in-out infinite;
+}
 
 /* Subtle noise texture on hero sections */
 .hero-texture {
   position: relative;
+  overflow: hidden;
 }
 .hero-texture::after {
   content: "";
@@ -52,4 +165,20 @@ html {
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   pointer-events: none;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

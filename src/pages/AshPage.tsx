@@ -1,7 +1,12 @@
-import { Check } from "lucide-react";
+import { Building, Route, Mountain, Layers } from "lucide-react";
 import PageNav from "../components/PageNav";
 
-const usages = ["Ehitusmaterjalid", "Põllumaade parendamine", "Teede aluskihid"];
+const usages = [
+  { icon: Building, label: "Ehitusmaterjalide tootmine" },
+  { icon: Route, label: "Teedeehitus" },
+  { icon: Layers, label: "Pinnase stabiliseerimine" },
+  { icon: Mountain, label: "Kaevandusalade korrastamine" },
+];
 
 export default function AshPage() {
   return (
@@ -16,7 +21,9 @@ export default function AshPage() {
             Tuhk
           </h1>
           <p className="animate-fade-in-up animate-delay-200 text-lg text-body leading-relaxed max-w-2xl">
-            Tekib põlevkivi põletamisel elektrijaamades mineraalainetest.
+            Põlevkivi töötlemisel tekkiv tahke jääk. Kuigi seda peetakse sageli
+            jääkproduktiks, on tuhal mitmeid praktilisi kasutusvõimalusi —
+            taaskasutamine aitab vähendada keskkonnamõju.
           </p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent" />
@@ -30,16 +37,19 @@ export default function AshPage() {
         <h2 className="font-display text-3xl font-bold text-heading mb-8">
           Kasutusalad
         </h2>
-        <div className="space-y-4">
-          {usages.map((item) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {usages.map(({ icon: Icon, label }) => (
             <div
-              key={item}
-              className="flex items-center gap-4 p-5 rounded-2xl border border-border bg-white"
+              key={label}
+              className="group flex items-center gap-5 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300"
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-light shrink-0">
-                <Check size={18} className="text-amber-accent" />
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-light group-hover:bg-amber-accent transition-colors duration-300">
+                <Icon
+                  size={22}
+                  className="text-amber-accent group-hover:text-white transition-colors duration-300"
+                />
               </div>
-              <span className="font-medium text-heading">{item}</span>
+              <span className="font-medium text-heading">{label}</span>
             </div>
           ))}
         </div>

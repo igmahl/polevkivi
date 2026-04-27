@@ -1,4 +1,13 @@
-import { Check, Ship, FlaskConical, Factory, Construction } from "lucide-react";
+import {
+  Check,
+  Ship,
+  FlaskConical,
+  Factory,
+  Construction,
+  Fuel,
+  Plane,
+  Droplet,
+} from "lucide-react";
 import PageNav from "../components/PageNav";
 
 const properties = ["Tumepruun värv", "Tugev iseloomulik lõhn"];
@@ -8,10 +17,27 @@ const advantages = [
   "Madal hangumispunkt",
 ];
 const usages = [
+  { icon: Fuel, label: "Vedelkütused (bensiin, diisel)" },
+  { icon: Plane, label: "Lennukikütus" },
   { icon: Ship, label: "Laevakütuste lisand" },
   { icon: FlaskConical, label: "Keemiatööstuse tooraine" },
   { icon: Factory, label: "Katlad ja tööstusahjud" },
   { icon: Construction, label: "Kuivatid ja asfaltitehased" },
+];
+
+const oilTypes = [
+  {
+    title: "Parafiinitüüpi õlid",
+    text: "Sarnanevad naftale ning sobivad vedelkütuste tootmiseks.",
+  },
+  {
+    title: "Väävlirikkad õlid",
+    text: "Kasutus on piiratud keskkonnakaalutlustel, kuna väävli eemaldamine on kulukas.",
+  },
+  {
+    title: "Spetsiifilised õlid",
+    text: "Siia kuulub Eesti kukersiidist saadav õli, mida kasutatakse peamiselt keemiatööstuse toorainena.",
+  },
 ];
 
 export default function OilPage() {
@@ -30,8 +56,9 @@ export default function OilPage() {
             Vedelkütus põlevkivist
           </p>
           <p className="animate-fade-in-up animate-delay-300 text-lg text-body leading-relaxed max-w-2xl">
-            Põlevkivi kuumutatakse orgaanilise osa lagundamiseks, aurud
-            jahutatakse ja muudetakse vedelikuks.
+            Põlevkiviõli tekib põlevkivi kuumutamisel hapnikuvaeses keskkonnas
+            (pürolüüsi käigus), mille tulemusena eraldub vedel orgaaniline aine.
+            See on üks olulisemaid põlevkivi töötlemisel saadavaid produkte.
           </p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent" />
@@ -80,6 +107,59 @@ export default function OilPage() {
         </div>
       </section>
 
+      {/* Oil Types */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-accent font-medium mb-3">
+            Klassifikatsioon
+          </p>
+          <h2 className="font-display text-3xl font-bold text-heading mb-8">
+            Põlevkiviõlide tüübid
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {oilTypes.map((type, i) => (
+              <div
+                key={type.title}
+                className="rounded-2xl border border-border bg-white p-6 hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300"
+              >
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-light mb-4">
+                  <Droplet size={18} className="text-amber-accent" />
+                </div>
+                <span className="text-xs text-amber-accent font-medium tracking-wider">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-base font-semibold text-heading mt-1 mb-2 leading-snug">
+                  {type.title}
+                </h3>
+                <p className="text-sm text-body leading-relaxed">{type.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Kukersiit Highlight */}
+      <section className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+        <div className="rounded-2xl border border-amber-accent/20 bg-amber-light p-7 md:p-9">
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-accent font-medium mb-3">
+            Eesti eripära
+          </p>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-heading mb-4">
+            Kukersiidist saadav õli
+          </h2>
+          <p className="text-body leading-relaxed mb-3">
+            Eestis toodetud põlevkiviõli on keemilise koostise poolest
+            eripärane. Kuigi sellest ei ole alati võimalik toota
+            kõrgekvaliteedilist transpordikütust, on see väärtuslik tooraine
+            keemiatööstuses.
+          </p>
+          <p className="text-body leading-relaxed">
+            Kukersiidist saadud õli kasutatakse vaikude, plastide ja teiste
+            kemikaalide valmistamisel.
+          </p>
+        </div>
+      </section>
+
       {/* Usage */}
       <section className="bg-surface">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
@@ -96,7 +176,10 @@ export default function OilPage() {
                 className="group flex items-center gap-5 p-5 rounded-2xl border border-border bg-white hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300"
               >
                 <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-light group-hover:bg-amber-accent transition-colors duration-300">
-                  <Icon size={22} className="text-amber-accent group-hover:text-white transition-colors duration-300" />
+                  <Icon
+                    size={22}
+                    className="text-amber-accent group-hover:text-white transition-colors duration-300"
+                  />
                 </div>
                 <span className="font-medium text-heading">{label}</span>
               </div>

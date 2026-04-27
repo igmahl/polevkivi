@@ -1,5 +1,23 @@
-import { Zap } from "lucide-react";
+import { Zap, Flame, Recycle, Building2 } from "lucide-react";
 import PageNav from "../components/PageNav";
+
+const benefits = [
+  {
+    icon: Building2,
+    title: "Kohapealne kasutus",
+    text: "Suurim eelis on see, et uttegaasi saab kasutada kohapeal energiaallikana.",
+  },
+  {
+    icon: Flame,
+    title: "Katlad ja turbiinid",
+    text: "Põletatakse kateldes ja turbiinides, et toota elektrit ja soojust.",
+  },
+  {
+    icon: Recycle,
+    title: "Vähem jäätmeid",
+    text: "Töötlemise kõrvalprodukti kasutamine vähendab jäätmete hulka ja tõstab tõhusust.",
+  },
+];
 
 export default function GasPage() {
   return (
@@ -17,7 +35,9 @@ export default function GasPage() {
             Poolkoksgaas
           </p>
           <p className="animate-fade-in-up animate-delay-300 text-lg text-body leading-relaxed max-w-2xl">
-            Põlevkivi termilisel lagundamisel tekkiv gaasiline kütus.
+            Uttegaas on gaasiline produkt, mis tekib põlevkivi termilisel
+            töötlemisel. See sisaldab mitmesuguseid põlevaid gaase ning seda
+            kasutatakse peamiselt energia tootmiseks.
           </p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-white to-transparent" />
@@ -34,14 +54,45 @@ export default function GasPage() {
               Kõrge kütteväärtus
             </h2>
             <p className="text-body leading-relaxed">
-              Kõrge kütteväärtusega, kasutatakse soojus- ja elektrienergia
-              tootmiseks.
+              Sageli kasutatakse uttegaasi koos teiste kütustega, et muuta
+              tootmisprotsess efektiivsemaks. See aitab toota nii elektri- kui
+              soojusenergiat.
             </p>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-6 pb-16">
+      {/* Benefits */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-accent font-medium mb-3">
+            Eelised
+          </p>
+          <h2 className="font-display text-3xl font-bold text-heading mb-8">
+            Roll põlevkivi töötlemises
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {benefits.map((benefit) => (
+              <div
+                key={benefit.title}
+                className="rounded-2xl border border-border bg-white p-6 hover:border-amber-accent/30 hover:shadow-lg hover:shadow-amber-accent/5 transition-all duration-300"
+              >
+                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-amber-light mb-4">
+                  <benefit.icon size={20} className="text-amber-accent" />
+                </div>
+                <h3 className="font-display text-base font-semibold text-heading mb-2">
+                  {benefit.title}
+                </h3>
+                <p className="text-sm text-body leading-relaxed">
+                  {benefit.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-6 pb-16 pt-16 md:pt-20">
         <PageNav currentPath="/gas" />
       </div>
     </div>
